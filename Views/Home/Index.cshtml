@@ -1,0 +1,47 @@
+﻿@model IEnumerable<CharhemWeb.Models.Product>
+@{
+    ViewData["Title"] = "Pure Refreshment";
+}
+
+<section class="vibrant-mesh rounded-3xl p-8 md:p-16 shadow-2xl text-center md:text-left flex flex-col md:flex-row items-center justify-between mb-16 border border-white/50 relative overflow-hidden">
+    <div class="max-w-xl z-10">
+        <span class="pulse-fresh text-xs font-black tracking-widest text-white uppercase bg-emerald-600 px-4 py-1.5 rounded-full shadow-md inline-flex items-center gap-1 mb-4">
+            <i class="fa-solid fa-lemon"></i> Taste Real Nature
+        </span>
+        <h1 class="text-5xl md:text-7xl font-black text-gray-900 leading-tight mb-4">
+            100% PURE <br/><span class="text-gradient-vibrant">REFRESHMENT</span>
+        </h1>
+        <p class="text-gray-800 font-medium text-lg mb-8 leading-relaxed">No refined sugars. No artificial dyes. Just pure, unadulterated fruit juices cold-pressed, bottled, and delivered straight to your freezer.</p>
+        <a asp-action="Products" class="btn-rainbow text-white font-black px-10 py-4 rounded-2xl inline-block shadow-lg">Explore the Menu</a>
+    </div>
+</section>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 my-16">
+    <div class="bg-gradient-to-br from-fuchsia-500 to-pink-600 p-8 rounded-2xl text-white shadow-lg transform hover:-translate-y-1 transition">
+        <i class="fa-solid fa-snowflake text-3xl mb-4 opacity-90"></i>
+        <h3 class="font-extrabold text-2xl mb-2">Keep It Frozen</h3>
+        <p class="text-white/80 text-sm font-medium">Zero chemical pasteurization. Preserve structural vitamins naturally in cold storage.</p>
+    </div>
+    <div class="bg-gradient-to-br from-amber-500 to-orange-600 p-8 rounded-2xl text-white shadow-lg transform hover:-translate-y-1 transition">
+        <i class="fa-solid fa-bolt text-3xl mb-4 opacity-90"></i>
+        <h3 class="font-extrabold text-2xl mb-2">Natural Vitality</h3>
+        <p class="text-white/80 text-sm font-medium">Sweetened entirely by raw nature. Perfect options for working out or daily crisp energy boosts.</p>
+    </div>
+    <div class="bg-gradient-to-br from-emerald-500 to-teal-600 p-8 rounded-2xl text-white shadow-lg transform hover:-translate-y-1 transition">
+        <i class="fa-solid fa-seedling text-3xl mb-4 opacity-90"></i>
+        <h3 class="font-extrabold text-2xl mb-2">Raw Superfoods</h3>
+        <p class="text-white/80 text-sm font-medium">Infused explicitly with ginger, beets, and calyces to build complete metabolic immune protection.</p>
+    </div>
+</div>
+
+<h2 class="text-3xl font-black text-center mb-8">Featured Menu</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    @foreach(var item in Model) {
+        <div class="juice-card rounded-2xl p-6 text-center">
+            <img src="@item.ImageUrl" alt="@item.Name" class="h-56 mx-auto object-contain mb-4 drop-shadow-md" />
+            <h4 class="font-bold text-xl text-gray-900">@item.Name</h4>
+            <p class="text-emerald-600 font-black text-2xl mt-2">$@item.Price</p>
+            <a asp-action="Details" asp-route-id="@item.Id" class="mt-4 block bg-gray-900 hover:bg-black text-white text-sm py-2 rounded-lg font-medium transition btn-vibrant-glow">View Details</a>
+        </div>
+    }
+</div>

@@ -1,0 +1,61 @@
+/* --- High-Vibrancy Brand Upgrades --- */
+
+/* Dynamic, evolving fruit-cocktail mesh background */
+.vibrant-mesh {
+    background: linear-gradient(135deg, #fef08a 0%, #bbf7d0 50%, #fecdd3 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Multi-colored text gradient */
+.text-gradient-vibrant {
+    background: linear-gradient(90deg, #dc2626 0%, #ea580c 30%, #eab308 60%, #16a34a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Glassmorphism cards with multi-colored neon edge lighting */
+.juice-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Dynamic color coding based on juice type */
+.card-beetroot:hover { box-shadow: 0 20px 40px rgba(157, 23, 77, 0.25); border-color: #9d174d; }
+.card-orange:hover { box-shadow: 0 20px 40px rgba(234, 88, 12, 0.25); border-color: #ea580c; }
+.card-pineapple:hover { box-shadow: 0 20px 40px rgba(202, 138, 4, 0.25); border-color: #ca8a04; }
+.card-watermelon:hover { box-shadow: 0 20px 40px rgba(225, 29, 72, 0.25); border-color: #e11d48; }
+.card-zobo:hover { box-shadow: 0 20px 40px rgba(127, 29, 29, 0.25); border-color: #7f1d1d; }
+
+/* Bouncing fresh indicator */
+.pulse-fresh {
+    animation: subtleBounce 2s infinite ease-in-out;
+}
+
+@keyframes subtleBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+/* Global button splash animations */
+.btn-rainbow {
+    background: linear-gradient(90deg, #16a34a, #ea580c, #dc2626);
+    background-size: 200% auto;
+    transition: 0.5s;
+}
+.btn-rainbow:hover {
+    background-position: right center;
+    box-shadow: 0 10px 25px rgba(234, 88, 12, 0.4);
+    transform: translateY(-2px);
+    color: rgba(red, #80002f, blue, alpha);
+}

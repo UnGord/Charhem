@@ -1,0 +1,42 @@
+@model IEnumerable<CharhemWeb.Models.Product>
+@{
+    ViewData["Title"] = "Our Juice Catalog";
+}
+
+<div class="mb-12 text-center">
+    <h1 class="text-5xl font-black text-gray-900 mb-3">Pick Your Flavor Delight</h1>
+    <p class="text-lg text-gray-500 font-medium">Every color represents a distinct functional health profile.</p>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+    @foreach (var item in Model)
+    {
+        // Programmatically match styling classes dynamically based on product name handles
+        string colorClass = "card-orange"; 
+        string tagBg = "bg-orange-500";
+        
+        if (item.Name.Contains("Beetroot")) { colorClass = "card-beetroot"; tagBg = "bg-pink-700"; }
+        else if (item.Name.Contains("Pineapple")) { colorClass = "card-pineapple"; tagBg = "bg-yellow-500"; }
+        else if (item.Name.Contains("Watermelon")) { colorClass = "card-watermelon"; tagBg = "bg-rose-500"; }
+        else if (item.Name.Contains("Zobo")) { colorClass = "card-zobo"; tagBg = "bg-red-900"; }
+
+        <div class="juice-card @colorClass rounded-3xl overflow-hidden flex flex-col transform transition duration-300">
+            <div class="p-8 bg-gray-50 flex items-center justify-center relative">
+                <span class="absolute top-4 left-4 @tagBg text-white text-xs font-black px-3 py-1 rounded-full uppercase shadow">@item.Size</span>
+                <img src="@item.ImageUrl" alt="@item.Name" class="h-64 object-contain drop-shadow-2xl" />
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between bg-white">
+                <div>
+                    <h3 class="font-black text-2xl text-gray-900">@item.Name</h3>
+                    <p class="text-gray-500 text-sm mt-2 line-clamp-3">@item.Description</p>
+                </div>
+                <div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-100">
+                    <span class="text-3xl font-black text-gray-900">$@item.Price</span>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="bg-gray-900 hover:bg-black text-white font-bold px-5 py-3 rounded-xl text-sm transition shadow-md">
+                        View Recipe
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
